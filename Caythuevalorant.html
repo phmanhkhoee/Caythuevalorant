@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAN MANH BOOSTING</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Chakra Petch (Gaming/Tech) & Oswald (Condensed) - Cả 2 đều hỗ trợ Tiếng Việt -->
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="https://api.clone.erisvn.net/images/2025/12/3764bcbc6ae974eeec99d7d3f99b8ab9.webp">
+    <meta name="description" content="ShopVanManh.com chuyên cày thuê Valorant uy tín, giá rẻ, đảm bảo an toàn 100%.">
+    <meta property="og:title" content="CÀY THUÊ VĂN MẠNH">
+    <meta property="og:description" content="ShopVanManh.com chuyên cày thuê Valorant uy tín, giá rẻ, đảm bảo an toàn 100%.">
+    <meta name="keywords" content="cày thuê valorant, derank valorant, cày thuê acc valorant, cay thue valorant, hạ rank valorant, acc valorant vip, acc valorant hiếm skin, acc valorant bundle đẹp, acc valorant vandal đẹp, acc valorant karambit, acc valorant knife xịn, acc valorant account cheap, acc valorant giao ngay, acc valorant bảo hành trọn đời, shop acc valorant giao dịch tự động, shop acc valorant online 24/7, mua acc valorant không lo ban, mua acc valorant an toàn, acc valorant chơi ngay, acc valorant không lỗi, văn mạnh valorant, shop valorant uy tín giá rẻ, shop valorant văn mạnh, shopvanmanh, shop van manh, shop văn mạnh, shop valorant, shop acc valorant, shop acc valorant uy tín, shop acc valorant giá rẻ, mua acc valorant, mua acc valorant uy tín, mua acc valorant giá rẻ, mua bán acc valorant, bán acc valorant, acc valorant giá rẻ, acc valorant uy tín, acc valorant full skin, acc valorant nhiều skin, acc valorant rank cao, acc valorant smurf, acc valorant leo rank, acc valorant trắng thông tin, acc valorant chưa liên kết, acc valorant chính chủ, acc valorant dưới 100k, acc valorant dưới 200k, acc valorant sale, tài khoản valorant giá rẻ, mua tài khoản valorant, mua bán tài khoản valorant, shop bán acc valorant, website bán acc valorant">
+    <meta property="og:image" content="https://api.clone.erisvn.net/images/2025/12/f21bbfe0ef284d76e4a19f3cfbac6305.webp">
+    <style>
+        :root {
+            --val-red: #ff4655;
+            --val-dark: #0f1923;
+            --val-gray: #ece8e1;
+            --val-dark-blue: #1f2326;
+        }
+
+        body {
+            /* Chakra Petch: Font vuông, đậm chất Sci-fi/Gaming và hỗ trợ Tiếng Việt tốt */
+            font-family: 'Chakra Petch', sans-serif; 
+            background-color: var(--val-dark);
+            color: var(--val-gray);
+            /* Grid Background */
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .font-oswald { font-family: 'Oswald', sans-serif; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--val-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--val-red); }
+
+        /* Valorant Card Style */
+        .val-card {
+            background-color: rgba(15, 25, 35, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            /* Cắt góc đặc trưng */
+            clip-path: polygon(
+                0 0, 
+                100% 0, 
+                100% calc(100% - 20px), 
+                calc(100% - 20px) 100%, 
+                0 100%
+            );
+        }
+        
+        /* Service Tabs - Hard edges */
+        .service-radio { display: none; }
+        .service-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            height: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600; /* Đậm hơn chút cho gaming */
+        }
+        .service-label:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+        /* Active State - Solid Red Bottom Border */
+        .service-radio:checked + .service-label {
+            background: rgba(255, 70, 85, 0.1);
+            border: 1px solid var(--val-red);
+            box-shadow: inset 0 0 15px rgba(255, 70, 85, 0.2);
+        }
+        
+        /* Input Styling - Sharp & Technical */
+        .gaming-input {
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: all 0.2s;
+            border-radius: 0; /* Sharp corners */
+            font-family: 'Chakra Petch', sans-serif; /* Dùng font gaming cho input luôn */
+            letter-spacing: 0.5px;
+        }
+        .gaming-input:focus {
+            border-color: var(--val-red);
+            background-color: rgba(0, 0, 0, 0.5);
+            outline: none;
+            box-shadow: 0 0 0 1px var(--val-red);
+        }
+        select option {
+            background-color: #1c252e;
+            color: white;
+            font-family: sans-serif;
+        }
+
+        /* Checkbox Styling */
+        .custom-checkbox {
+            position: relative;
+            overflow: hidden;
+        }
+        /* Góc chéo nhỏ cho checkbox container */
+        .tech-border {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+        }
+
+        .custom-checkbox input:checked + div {
+            border-color: var(--val-red);
+            background: linear-gradient(45deg, rgba(255, 70, 85, 0.1), transparent);
+        }
+        .custom-checkbox input:checked + div .check-icon {
+            background-color: var(--val-red);
+            border-color: var(--val-red);
+        }
+
+        /* Result Box - Cyberpunk/Tech feel */
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        .result-box-container {
+            border: 1px solid var(--val-red);
+            background: rgba(20, 20, 20, 0.9);
+            position: relative;
+            overflow: hidden;
+        }
+        .result-box-container::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(255, 70, 85, 0.05) 51%, transparent 52%);
+            background-size: 100% 6px;
+            pointer-events: none;
+        }
+
+        /* Rank Colors Text */
+        .rank-Iron { color: #a19d94; font-weight: 700; }
+        .rank-Bronze { color: #cd7f32; font-weight: 700; }
+        .rank-Silver { color: #e3e3e3; font-weight: 700; }
+        .rank-Gold { color: #ffd700; font-weight: 700; }
+        .rank-Platinum { color: #3e8f98; font-weight: 700; }
+        .rank-Diamond { color: #d946ef; font-weight: 700; }
+        .rank-Ascendant { color: #6aeeb5; font-weight: 700; }
+        .rank-Immortal { color: #ff4655; font-weight: 700; }
+
+        /* Small decorative squares */
+        .deco-sq {
+            width: 6px; height: 6px; background: white; opacity: 0.5;
+            position: absolute;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 py-12">
+
+    <!-- Background Elements -->
+    <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
+        <div class="absolute top-10 left-10 w-20 h-1 bg-white opacity-10"></div>
+        <div class="absolute bottom-10 right-10 w-20 h-1 bg-white opacity-10"></div>
+        <div class="absolute top-1/2 left-5 w-1 h-20 bg-red-500 opacity-20"></div>
+    </div>
+
+    <div class="val-card max-w-4xl w-full relative z-10 shadow-2xl shadow-black/80 mt-10">
+        
+        <!-- Header Section -->
+        <div class="p-8 pb-4 text-center border-b border-white/10 relative">
+            <h1 class="text-6xl md:text-7xl font-oswald font-bold text-white mb-0 uppercase italic tracking-tighter leading-none relative inline-block">
+                VAN MANH <span class="text-[#ff4655]">BOOSTING</span>
+            </h1>
+            
+            <div class="flex items-center justify-center gap-4 mt-2">
+                <div class="h-[1px] w-12 bg-[#ff4655]"></div>
+                <p class="text-lg text-gray-400 tracking-[0.2em] font-medium uppercase">SHOPVANMANH.COM</p>
+                <div class="h-[1px] w-12 bg-[#ff4655]"></div>
+            </div>
+
+            <!-- Deco corners for header -->
+            <div class="deco-sq top-2 left-2"></div>
+            <div class="deco-sq top-2 right-2"></div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="p-6 md:p-10">
+            
+            <!-- Service Type Selection - Changed to 3 columns -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 mb-8">
+                <!-- Rank -->
+                <div class="h-16">
+                    <input type="radio" id="boostRank" name="operationType" value="rank" checked class="service-radio" onchange="toggleOperationFields()">
+                    <label for="boostRank" class="service-label hover:skew-x-[-5deg]">
+                        <i class="fa-solid fa-trophy mb-1 text-xl"></i>
+                        <span class="font-bold text-lg">Cày Rank</span>
+                    </label>
+                </div>
+                <!-- Level -->
+                <div class="h-16">
+                    <input type="radio" id="boostLevel" name="operationType" value="level" class="service-radio" onchange="toggleOperationFields()">
+                    <label for="boostLevel" class="service-label hover:skew-x-[-5deg]">
+                        <i class="fa-solid fa-layer-group mb-1 text-xl"></i>
+                        <span class="font-bold text-lg">Cày Level</span>
+                    </label>
+                </div>
+                <!-- Derank -->
+                <div class="h-16">
+                    <input type="radio" id="derank" name="operationType" value="derank" class="service-radio" onchange="toggleOperationFields()">
+                    <label for="derank" class="service-label hover:skew-x-[-5deg]">
+                        <i class="fa-solid fa-arrow-trend-down mb-1 text-xl"></i>
+                        <span class="font-bold text-lg">Derank</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Content Container -->
+            <div class="relative">
+                <!-- Rank Fields -->
+                <div id="rankFields" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="group">
+                            <label class="block text-gray-400 text-xl font-bold mb-2 uppercase tracking-wide flex items-center group-hover:text-white transition-colors">
+                                <span class="w-2 h-2 bg-[#ff4655] mr-2 inline-block"></span>
+                                Rank Hiện Tại
+                            </label>
+                            <div class="relative">
+                                <select id="currentRank" class="gaming-input w-full p-3 pl-4 text-xl cursor-pointer uppercase appearance-none font-bold">
+                                    <!-- JS Populated -->
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-white">
+                                    <i class="fa-solid fa-caret-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group">
+                            <label class="block text-gray-400 text-xl font-bold mb-2 uppercase tracking-wide flex items-center group-hover:text-white transition-colors">
+                                <span class="w-2 h-2 bg-[#ff4655] mr-2 inline-block"></span>
+                                Rank Mong Muốn
+                            </label>
+                            <div class="relative">
+                                <select id="desiredRank" class="gaming-input w-full p-3 pl-4 text-xl cursor-pointer uppercase appearance-none font-bold">
+                                    <!-- JS Populated -->
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-white">
+                                    <i class="fa-solid fa-caret-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Level Fields -->
+                <div id="levelFields" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <label class="block text-gray-400 text-xl font-bold mb-2 uppercase tracking-wide hover:text-white transition-colors">Level Hiện Tại</label>
+                            <input type="number" id="currentLevel" min="1" value="1" class="gaming-input w-full p-3 text-center font-bold text-2xl">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-xl font-bold mb-2 uppercase tracking-wide hover:text-white transition-colors">Level Mong Muốn</label>
+                            <input type="number" id="desiredLevel" min="1" value="1" class="gaming-input w-full p-3 text-center font-bold text-2xl">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duo Fields Removed -->
+
+                <!-- Surcharge Checkboxes (Tech Style) -->
+                <div id="surchargeOptions" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Option 1 -->
+                    <label class="custom-checkbox cursor-pointer group h-full">
+                        <input type="checkbox" id="hellElo" class="hidden" onchange="calculatePrice()">
+                        <div class="tech-border border border-white/10 p-4 bg-white/5 transition-all group-hover:bg-white/10 h-full flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="check-icon w-5 h-5 border border-gray-500 flex items-center justify-center bg-black/50 transition-colors">
+                                    <i class="fa-solid fa-check text-xs text-black"></i>
+                                </div>
+                                <span class="text-xl font-bold text-gray-300 group-hover:text-white uppercase">Hell Elo</span>
+                            </div>
+                            <span class="text-[#ff4655] font-bold text-lg bg-[#ff4655]/10 px-2">+10%</span>
+                        </div>
+                    </label>
+                    
+                    <!-- Option 2 -->
+                    <label class="custom-checkbox cursor-pointer group h-full">
+                        <input type="checkbox" id="fastBoost" class="hidden" onchange="calculatePrice()">
+                        <div class="tech-border border border-white/10 p-4 bg-white/5 transition-all group-hover:bg-white/10 h-full flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="check-icon w-5 h-5 border border-gray-500 flex items-center justify-center bg-black/50 transition-colors">
+                                    <i class="fa-solid fa-check text-xs text-black"></i>
+                                </div>
+                                <span class="text-xl font-bold text-gray-300 group-hover:text-white uppercase">Cày Nhanh</span>
+                            </div>
+                            <span class="text-[#ff4655] font-bold text-lg bg-[#ff4655]/10 px-2">+20%</span>
+                        </div>
+                    </label>
+                    
+                    <!-- Option 3 -->
+                    <label class="custom-checkbox cursor-pointer group h-full">
+                        <input type="checkbox" id="specificAgent" class="hidden" onchange="calculatePrice()">
+                        <div class="tech-border border border-white/10 p-4 bg-white/5 transition-all group-hover:bg-white/10 h-full flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="check-icon w-5 h-5 border border-gray-500 flex items-center justify-center bg-black/50 transition-colors">
+                                    <i class="fa-solid fa-check text-xs text-black"></i>
+                                </div>
+                                <span class="text-xl font-bold text-gray-300 group-hover:text-white uppercase">Pick Agent</span>
+                            </div>
+                            <span class="text-[#ff4655] font-bold text-lg bg-[#ff4655]/10 px-2">+10%</span>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Discount Code -->
+                <div id="discountCodeContainer" class="mt-8 pt-6 border-t border-white/10">
+                    <label class="block text-gray-400 text-lg font-bold mb-2 uppercase tracking-wide">
+                        <i class="fa-solid fa-tag mr-1 text-[#ff4655]"></i> Mã Giảm Giá
+                    </label>
+                    <div class="relative max-w-md">
+                        <input type="text" id="discountCode" placeholder="NHẬP MÃ GIẢM GIÁ..." 
+                            class="gaming-input w-full p-3 uppercase tracking-widest font-bold text-lg"
+                            oninput="this.value = this.value.toUpperCase(); calculatePrice();">
+                        <div class="absolute right-4 top-4 text-lg font-bold" id="discountCodeStatus"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Area -->
+            <div id="result" class="mt-10 min-h-[140px]">
+                <!-- Results will be injected here -->
+            </div>
+
+        </div>
+        
+        <!-- Bottom Deco Line -->
+        <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#ff4655] to-transparent opacity-50"></div>
+    </div>
+
+    <script>
+        // Data & Logic
+        const pricesPerDivision = {
+            "Iron": 40000, "Bronze": 50000, "Silver": 60000, "Gold": 80000,
+            "Platinum": 130000, "Diamond": 170000, "Ascendant": 250000,
+            "Immortal 1": 300000, "Immortal 2": 550000, "Immortal 3": 2000000 
+        };
+
+        const DERANK_PRICE_PER_DIVISION = 35000;
+        const BASE_LEVEL_1_TO_20_COST = 200000;
+        const BASE_LEVEL_RANGE = 19;
+
+        const rankOrder = [
+            "Iron 1", "Iron 2", "Iron 3", "Bronze 1", "Bronze 2", "Bronze 3",
+            "Silver 1", "Silver 2", "Silver 3", "Gold 1", "Gold 2", "Gold 3",
+            "Platinum 1", "Platinum 2", "Platinum 3", "Diamond 1", "Diamond 2", "Diamond 3",
+            "Ascendant 1", "Ascendant 2", "Ascendant 3", "Immortal 1", "Immortal 2", "Immortal 3"
+        ];
+        
+        const discountCodes = { "GIAM5": 0.05, "GIAM10": 0.10, "GIAM15": 0.15 };
+
+        function getRankBaseName(fullRank) { return fullRank.split(' ')[0]; }
+        function formatCurrency(amount) { return new Intl.NumberFormat('vi-VN', { style: 'decimal' }).format(Math.round(amount)); }
+
+        function getRankColorClass(rankName) {
+            const base = getRankBaseName(rankName);
+            return `rank-${base}`;
+        }
+
+        function populateRankDropdowns() {
+            const selects = [document.getElementById('currentRank'), document.getElementById('desiredRank')];
+            selects.forEach(select => select.innerHTML = ''); 
+
+            rankOrder.forEach(rank => {
+                selects.forEach(select => {
+                    const option = document.createElement('option');
+                    option.value = rank;
+                    option.textContent = rank;
+                    select.appendChild(option);
+                });
+            });
+
+            selects[0].value = 'Platinum 3';
+            selects[1].value = 'Diamond 3';
+        }
+
+        function toggleOperationFields() {
+            const operation = document.querySelector('input[name="operationType"]:checked').value;
+            
+            document.getElementById('rankFields').classList.toggle('hidden', operation !== 'rank' && operation !== 'derank');
+            document.getElementById('levelFields').classList.toggle('hidden', operation !== 'level');
+            
+            const discountContainer = document.getElementById('discountCodeContainer');
+            if (operation === 'derank') {
+                discountContainer.classList.add('hidden');
+                document.getElementById('discountCode').value = '';
+                document.getElementById('discountCodeStatus').textContent = '';
+            } else {
+                discountContainer.classList.remove('hidden');
+            }
+
+            const surchargeOptions = document.getElementById('surchargeOptions');
+            if (operation !== 'rank') {
+                surchargeOptions.classList.add('hidden');
+                document.getElementById('hellElo').checked = false;
+                document.getElementById('fastBoost').checked = false;
+                document.getElementById('specificAgent').checked = false;
+            } else {
+                surchargeOptions.classList.remove('hidden');
+            }
+            
+            calculatePrice();
+        }
+
+        function calculatePrice() {
+            const operation = document.querySelector('input[name="operationType"]:checked').value;
+            const isHellElo = document.getElementById('hellElo').checked;
+            const isFastBoost = document.getElementById('fastBoost').checked;
+            const isSpecificAgent = document.getElementById('specificAgent').checked;
+            const discountCodeInput = document.getElementById('discountCode').value.toUpperCase();
+            const discountCodeStatus = document.getElementById('discountCodeStatus');
+            const resultDiv = document.getElementById('result');
+            
+            resultDiv.innerHTML = '';
+            discountCodeStatus.textContent = ''; 
+
+            let totalPrice = 0;
+            let operationType = "";
+            let discountRate = 0;
+            let discountMessageText = "";
+
+            if (operation === 'rank' || operation === 'derank') {
+                const currentRank = document.getElementById('currentRank').value;
+                const desiredRank = document.getElementById('desiredRank').value;
+                const currentRankIndex = rankOrder.indexOf(currentRank);
+                const desiredRankIndex = rankOrder.indexOf(desiredRank);
+                const rankDifference = desiredRankIndex - currentRankIndex;
+
+                const cRankClass = getRankColorClass(currentRank);
+                const dRankClass = getRankColorClass(desiredRank);
+
+                if (operation === 'rank') {
+                    if (rankDifference < 0) {
+                        resultDiv.innerHTML = `<div class="p-4 border-l-4 border-[#ff4655] bg-red-900/20 text-white font-bold tracking-wide"><i class="fa-solid fa-triangle-exclamation mr-2 text-[#ff4655]"></i> Vui lòng chọn Derank nếu muốn hạ bậc.</div>`;
+                        return;
+                    }
+                    if (rankDifference === 0) {
+                        resultDiv.innerHTML = `<div class="p-4 border-l-4 border-[#ff4655] bg-red-900/20 text-white font-bold tracking-wide"><i class="fa-solid fa-triangle-exclamation mr-2 text-[#ff4655]"></i> Rank mong muốn phải khác Rank hiện tại.</div>`;
+                        return;
+                    }
+                    // Mũi tên to hơn (text-2xl), căn giữa (align-middle) và khoảng cách rộng hơn (mx-4)
+                    operationType = `<span class="${cRankClass}">${currentRank}</span> <i class="fa-solid fa-angles-right text-gray-500 mx-4 text-2xl align-middle"></i> <span class="${dRankClass}">${desiredRank}</span>`;
+                    
+                    for (let i = currentRankIndex; i < desiredRankIndex; i++) {
+                        const destinationRankFull = rankOrder[i + 1];
+                        const destinationRankBase = getRankBaseName(destinationRankFull);
+                        totalPrice += (pricesPerDivision[destinationRankFull] !== undefined) 
+                                      ? pricesPerDivision[destinationRankFull] 
+                                      : pricesPerDivision[destinationRankBase];
+                    }
+                } else { // derank
+                    if (rankDifference > 0) {
+                        resultDiv.innerHTML = `<div class="p-4 border-l-4 border-[#ff4655] bg-red-900/20 text-white font-bold tracking-wide"><i class="fa-solid fa-triangle-exclamation mr-2 text-[#ff4655]"></i> Vui lòng chọn Cày Rank nếu muốn lên bậc.</div>`;
+                        return;
+                    }
+                    if (rankDifference === 0) {
+                         resultDiv.innerHTML = `<div class="p-4 border-l-4 border-[#ff4655] bg-red-900/20 text-white font-bold tracking-wide"><i class="fa-solid fa-triangle-exclamation mr-2 text-[#ff4655]"></i> Rank mong muốn phải khác Rank hiện tại.</div>`;
+                         return;
+                    }
+                    // Áp dụng tương tự cho phần Derank
+                    operationType = `<span class="${cRankClass}">${currentRank}</span> <i class="fa-solid fa-angles-right text-gray-500 mx-4 text-2xl align-middle"></i> <span class="${dRankClass}">${desiredRank}</span>`;
+                    totalPrice = Math.abs(rankDifference) * DERANK_PRICE_PER_DIVISION;
+                }
+
+            } else if (operation === 'level') {
+                const cLvl = parseInt(document.getElementById('currentLevel').value);
+                const dLvl = parseInt(document.getElementById('desiredLevel').value);
+                if (isNaN(cLvl) || cLvl < 1 || isNaN(dLvl) || dLvl < 1 || dLvl <= cLvl) {
+                    resultDiv.innerHTML = `<div class="p-4 border-l-4 border-[#ff4655] bg-red-900/20 text-white font-bold tracking-wide">Vui lòng nhập Level hợp lệ (Đích > Hiện tại).</div>`;
+                    return;
+                }
+                operationType = `CÀY LEVEL: ${cLvl} <i class="fa-solid fa-arrow-right text-xs"></i> ${dLvl}`;
+                totalPrice = ((dLvl - cLvl) / BASE_LEVEL_RANGE) * BASE_LEVEL_1_TO_20_COST;
+
+            } 
+
+            // Surcharges
+            let surchargedPrice = totalPrice;
+            if (isHellElo) surchargedPrice += totalPrice * 0.10;
+            if (isFastBoost) surchargedPrice += totalPrice * 0.20;
+            if (isSpecificAgent) surchargedPrice += totalPrice * 0.10;
+            
+            // Discount
+            let finalPrice;
+            if (discountCodeInput) {
+                if (discountCodes[discountCodeInput]) {
+                    discountRate = discountCodes[discountCodeInput];
+                    const discountAmount = surchargedPrice * discountRate;
+                    finalPrice = surchargedPrice - discountAmount;
+                    discountMessageText = `-${discountRate * 100}%`;
+                    discountCodeStatus.innerHTML = `<span class="text-[#0f9d58] tracking-widest"><i class="fa-solid fa-check"></i> ${discountMessageText}</span>`; 
+                } else {
+                    finalPrice = surchargedPrice;
+                    discountCodeStatus.innerHTML = `<span class="text-[#ff4655] tracking-widest"><i class="fa-solid fa-xmark"></i> SAI MÃ</span>`;
+                }
+            } else {
+                finalPrice = surchargedPrice;
+                discountMessageText = "";
+            }
+
+            // Render Result in Tech Box (Đã xóa tính toán và bảng chia tiền CTV/Admin)
+            if (totalPrice > 0) {
+                resultDiv.innerHTML = `
+                    <div class="result-box-container p-6 relative group hover:bg-[#1a232b] transition-colors">
+                        <div class="absolute top-0 right-0 p-2 opacity-20">
+                            <i class="fa-solid fa-crosshairs text-6xl text-white"></i>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row justify-between items-end gap-6 relative z-10">
+                            <div class="w-full md:w-auto">
+                                <div class="text-3xl text-white tracking-wide font-medium font-oswald">
+                                    ${operationType}
+                                </div>
+                            </div>
+                            
+                            <div class="text-right w-full md:w-auto">
+                                ${discountMessageText ? `<p class="text-lg text-gray-500 line-through mb-0 font-mono">${formatCurrency(surchargedPrice)}</p>` : ''}
+                                <div class="text-6xl font-oswald font-bold text-white leading-none">
+                                    ${formatCurrency(finalPrice)}<span class="text-2xl text-[#ff4655] align-top ml-1">đ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                 resultDiv.innerHTML = '<div class="h-full flex flex-col items-center justify-center text-gray-600 italic text-lg py-8 border border-white/5 border-dashed"><i class="fa-solid fa-gamepad text-3xl mb-2 opacity-50"></i>Waiting for configuration...</div>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populateRankDropdowns();
+            toggleOperationFields();
+            
+            ['currentRank', 'desiredRank'].forEach(id => 
+                document.getElementById(id).addEventListener('change', calculatePrice)
+            );
+            ['currentLevel', 'desiredLevel'].forEach(id => 
+                document.getElementById(id).addEventListener('input', calculatePrice)
+            );
+        });
+    </script>
+</body>
+</html>
